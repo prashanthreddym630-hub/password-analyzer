@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Security Analyzer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Password Security Analyzer</h1>
+    <p class="note">Checked on this computer only. Nothing is stored or logged.</p>
+
+    <label for="password">Password to analyze</label>
+    <div class="row">
+      <input id="password" type="password" maxlength="1024" autocomplete="off"
+             autocapitalize="off" autocorrect="off" spellcheck="false" autofocus>
+      <button id="toggle" type="button" aria-pressed="false">Show</button>
+    </div>
+    <p id="error" role="alert"></p>
+
+    <section id="result" aria-live="polite" hidden>
+      <div class="summary">
+        <strong id="rating"></strong>
+        <span><span id="score"></span>/100</span>
+      </div>
+      <meter id="meter" min="0" max="100" low="40" high="60" optimum="100"
+             aria-label="Strength"></meter>
+      <p class="note">Length: <span id="length"></span> characters</p>
+      <div id="issues-block">
+        <h2>Issues found</h2>
+        <ul id="issues"></ul>
+      </div>
+      <div id="suggestions-block">
+        <h2>Suggestions</h2>
+        <ol id="suggestions"></ol>
+      </div>
+    </section>
+
+    <section class="generator">
+      <h2>Generate a strong password</h2>
+      <div class="row">
+        <label for="size">Length</label>
+        <input id="size" type="number" min="12" max="1024" value="16">
+        <button id="generate" type="button">Generate</button>
+      </div>
+      <div class="row" id="generated-row" hidden>
+        <output id="generated"></output>
+        <button id="copy" type="button">Copy</button>
+      </div>
+      <p id="generate-error" role="alert"></p>
+    </section>
+  </main>
+</body>
+</html>
